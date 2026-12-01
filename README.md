@@ -14,9 +14,10 @@ Soft keys, frequency digits, mode, clock, status icons and all menus are unchang
 
 ![Waterfall mode mock-up](docs/images/stageC_waterfall.png)
 
-Photos from a real FT-991A running Patch C: WATER FALL mode (first) and SPECTRUM mode with split active (second).
+Photos from a real FT-991A running Patch C: WATER FALL mode (first two) and SPECTRUM mode with split active (last).
 
 ![Waterfall mode on the radio](docs/images/photo_waterfall.jpg)
+![Waterfall mode, strong AM signal](docs/images/photo_waterfall_131.jpg)
 ![Spectrum mode on the radio](docs/images/photo_spectrum_split.jpg)
 
 ## Read this first
