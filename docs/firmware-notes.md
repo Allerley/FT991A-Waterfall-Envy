@@ -1,0 +1,38 @@
+# FT-991A TFT firmware (TFT_AH067M_V02-00.bin): notes
+
+Everything here comes from static analysis of the stock image (SHA-256 `7df2119cf0d9b9074b1a0720bc20bf6f0189696884b2a8cc069fdf5104582fd4`).
+
+## Firmware facts
+- Plain, unencrypted image for the display-board CPU (SH-2A, big-endian), load address `0x0C000000`, runs from SDRAM. TFW is a serial uploader. No checksum found.
+- Display 320x240 RGB565. Layout is hard-coded as coordinates and bitmap assets. Image pointer table at `0x0C0F34F8` (1024 x u32); lookup `0x0C037354` returns `&table[idx]`.
+- Draw-image routine `0x0C025A00(ctx, &table[idx], x, y, then stack: w, h, 0)` clips to the given w/h and dispatches on image type through a jump table at `0x0C064574`.
+- Image header (20 bytes): u16 type, w, h, bpp (0x10), flags, u32 size at +12, u32 data pointer at +16. Types: 3 raw RGB565; 10 row-RLE with 0xF81F colour key; 1 same codec, opaque; 12 RAM-buffer image.
+- Row-RLE codec (types 1 and 10, decoder at `0x0C068B94`): h u16 row offsets, then rows of tokens (high bit set = run of (b & 0x7F) copies of the next big-endian RGB565 pixel; otherwise b literal pixels), each row ends with 0x00. Offset 0x00FF marks an empty row, so no real row may start at 0x00FF (the encoder pads one byte). See `tools/img10.py`.
+
+## Main-screen layout (stock, y)
+- 0-59 top bar, frequency digits 32x31 at y=18. 61-85 info row. 87 box top.
+- Meter: box image 124 (320x115, scope screen) or 145 (320x44, meter-only screens); meter content 314x38 at (3,90). Label overlays 144 (y=94) and 131 (y=110), 36x14.
+- R/T markers 9x7 at y=129, scope frame 316x61 at (2,137), soft-key bar image at y=206, keys at y=209.
+- Only two screens use the meter: the scope screen (redraw function about `0x0AC28`) and the meter-only screens (about `0x0A4FC`). Meter code: `0x0C014EBE`. Per-update scope code: `0x0C01518A` (labels, marker lines, R/T markers). Frame and buffer draw: `0x0C01584C`.
+
+## Meter images (all 314x38)
+- Backgrounds 136-141 (type 1: ALC, COMP, ID, PO, SWR, VDD variants), bars 126, 129, 134, 135, 142, 143 (type 10). Rows 1-14 S scale, 16-21 bar zone (bars drawn clipped by width via the draw w parameter; a rectangle clears rows 106-111), 23 lower axis, 24-36 lower ticks and text. The label column (x < 40) and scale area (x >= 40) are separated by blank columns 38-41, so the two areas can drop different rows.
+
+## Scope
+- WATER FALL mode: `0x0C01584C` draws the frame (images 826-832 by span nibble, 825 for case 7), then a 299x29 spectrum buffer at (10,138) and a 299x29 waterfall buffer at (10,168). SPECTRUM mode draws image 159 and one 299x59 buffer.
+- Buffers (stride 598): waterfall `0x0C3146B8`, spectrum `0x0C318A76` (together 58 rows ending `0x0C31CE34`), spectrum-only `0x0C374888`. Descriptors in ROM .data at `0x0C26939C` (spectrum-only), `0x0C2693B4` (waterfall), `0x0C2693CC` (spectrum), 24-byte stride, copied to RAM `0x0C37D25C` by the copy table at `0x0C260914`.
+- Spectrum update `0x0C015C54` (29 = levels = rows), waterfall update and scroll `0x0C015E98` (scroll loops 28 = rows - 1; quantisation to 29 palette levels is separate and must stay), spectrum-only update `0x0C015A12` (59 = levels and rows, 58 = clamp, 59x59 fill sprites).
+- Fill sprites: 29x29 at `0x0C0E3F80` + 7 variants; 59x59 at `0x0C08B4B4`, `0x0C08D000` ... Waterfall palettes 7 x 42 entries at `0x0C0E4628 + 0x54*k`.
+- Free space: the 8 frame blocks 825-832 form a contiguous chain (data 38,552 + 20-byte header each) from `0x0C098A20` to `0x0C0E3F80` (308,576 bytes). Only the image table and the headers reference them, so they can be recompressed and repacked. Patch C uses about 196 KB of it.
+
+## What Patch C changes
+- Meter images rebuilt 8 rows shorter using two row maps (label column and scale area), box images 124 and 145 adjusted, label overlays rebuilt 35 px wide.
+- Everything under the meter moves up 8 px (R/T markers, frame at y=129, labels, marker lines).
+- Frame grows to 73 rows (20 spectrum + divider + 50 waterfall); SPECTRUM mode becomes 71 rows. Frames 825-832 are repacked as type 10, frame 159 and marker lines 152/167 rebuilt.
+- Buffers and fill sprites are copied into the freed frame area and the descriptors updated; the original sprite images are left untouched.
+- About 63 opcode constants and 24 literal-pool words are changed. The patcher checks each opcode before editing and refuses to run on any file other than the stock image.
+
+## Open items
+- Frequency digits (32x31 and 22x21 bitmaps at y=18-49) not shrunk.
+- Frame-only draw (function menu, settings menu, memory list) moved up with the scope; the strip under the meter may be slightly taller than stock.
+- Touch hit-areas for the scope were not located.
