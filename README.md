@@ -14,6 +14,11 @@ Soft keys, frequency digits, mode, clock, status icons and all menus are unchang
 
 ![Waterfall mode mock-up](docs/images/stageC_waterfall.png)
 
+Photos from a real FT-991A running Patch C: WATER FALL mode (left) and SPECTRUM mode with split active (right).
+
+![Waterfall mode on the radio](docs/images/photo_waterfall.jpg)
+![Spectrum mode on the radio](docs/images/photo_spectrum_split.jpg)
+
 ## Read this first
 
 - **Use at your own risk.** This modifies firmware for a radio that cost real money. It has been tested on **one** radio only: TFT V02-00, Main V02-07, DSP V01-12, C4FM V04-15.
