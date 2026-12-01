@@ -36,3 +36,10 @@ Everything here comes from static analysis of the stock image (SHA-256 `7df2119c
 - Frequency digits (32x31 and 22x21 bitmaps at y=18-49) not shrunk.
 - Frame-only draw (function menu, settings menu, memory list) moved up with the scope; the strip under the meter may be slightly taller than stock.
 - Touch hit-areas for the scope were not located.
+
+## Frequency display findings (static analysis only, not implemented)
+- Top-bar function `0x0C009B50` erases the left part of the info row, draws the left-column labels, calls `0x0C013C04`, then the digit function `0x0C0136AC` (or `0x0C013B86` for the alternate display). It runs on every screen.
+- Digit function: ten 32x31 glyph images (table indices 19 and 26-34 for 0-9, looked up through a RAM index table at `0x0C37D7C0`), a decimal-point image (index 35, narrower), and twelve 22x21 small glyphs (20-25, 53, 55, 56, 58, 60, 61; RAM index table `0x0C37D7E8`). Draw positions are literals in the code: y=18; x = 45, 79, 113, dot 146, then 157, 191, 225; small digits y=28 at x=259 and 282. Width and height are passed as literals (32, 31 and 22, 21), so any resized glyph needs those literals patched at every call site (0x0C01377A to 0x0C013B7A).
+- The glyph images have no 0xF81F key pixels. Their background is 0x632C (grey) and the glyph is white with blended edge pixels, so a resize must work on coverage between those two colours.
+- The left column (VFO label, mode, DNR/other labels, a label at y=45) runs down to y=57, and a gauge bar sits at y=53-56. The band is therefore set by the left column as much as by the digits. Shrinking the digits alone does not free any rows; reclaiming rows would also need the left column compacted, the gauge, info row (y=61-85), box top (87) and everything under it (already moved once by Patch C) shifted up, and the menu screens (background at y=59) checked for a gap.
+- Image 18 is the YAESU splash screen, not the band background.
