@@ -10,7 +10,7 @@ A community patch for the FT-991A's **TFT display firmware** (`TFT_AH067M_V02-00
 | Waterfall history | 29 rows | **50 rows** |
 | Spectrum-only mode | 59 rows | **71 rows** |
 
-Soft keys, frequency digits, mode, clock, status icons and all menus are unchanged. Spectrum rows in WATER FALL mode are reduced to 20, so the trace is a little coarser; the script takes the spectrum height as a parameter (see below).
+Soft keys, frequency digits, mode, clock, status icons and all menus are unchanged. Spectrum rows in WATER FALL mode are reduced to 20, so the trace is a little coarser.
 
 ![Waterfall mode mock-up](docs/images/stageC_waterfall.png)
 
@@ -40,7 +40,6 @@ Soft keys, frequency digits, mode, clock, status icons and all menus are unchang
    ```
    The output file is the same size as the input (2,752,528 bytes). Expected SHA-256 of the default build:
    `0f8ef5e32f7c7f25b4d2713621278d74e40151bd6477e7f87feec32a9ea398d6`
-3. Optional: choose the spectrum height and frame height: `patch_c.py IN OUT [S] [H]`. Defaults are `S=20`, `H=73`. A smaller `S` gives the waterfall more rows (e.g. `S=16` gives 54), a larger `S` gives a finer spectrum trace. `S` must be 8 to 28 and `H` 61 to 73. Only the defaults have been tested on a radio.
 
 ## How to flash
 

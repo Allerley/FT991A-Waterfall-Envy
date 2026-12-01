@@ -8,11 +8,11 @@ What it does (scope main screen):
   * meter images are rebuilt 8 rows shorter (38 -> 30); the meter box (non-scope
     screen) shrinks to match, the meter code's y/h constants are updated
   * everything under the meter (R/T markers, scope frame, labels, marker lines) moves up 8
-  * scope frame grows from 61 to H rows (default 73): WATER FALL mode = S spectrum
-    rows (default 20) + divider + (H-3-S) waterfall rows; SPECTRUM mode = H-2 rows
+  * scope frame grows from 61 to 73 rows: WATER FALL mode = 20 spectrum
+    rows + divider + 50 waterfall rows; SPECTRUM mode = 71 rows
   * soft keys, frequency display, info row are untouched
 
-Usage:  python3 -I patch_c.py INPUT.bin OUTPUT.bin [S] [H]
+Usage:  python3 -I patch_c.py INPUT.bin OUTPUT.bin
 """
 import hashlib, os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -42,10 +42,7 @@ def main():
     if len(sys.argv) < 3:
         sys.exit(__doc__)
     src, dst = sys.argv[1], sys.argv[2]
-    S = int(sys.argv[3]) if len(sys.argv) > 3 else 20
-    H = int(sys.argv[4]) if len(sys.argv) > 4 else 73
-    if not (8 <= S <= 28 and 61 <= H <= 73 and H - 3 - S >= 8):
-        sys.exit("need 8<=S<=28, 61<=H<=73")
+    S, H = 20, 73                 # the only layout tested on hardware
     W = H - 3 - S                 # waterfall rows
     N = H - 2                     # spectrum-only rows / marker-line rows
     BOX_H = 115 + (Y0 + H + 3 - 202)   # background box: bottom border 2 rows under the frame
