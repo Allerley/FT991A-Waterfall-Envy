@@ -30,14 +30,26 @@ Photos from a real FT-991A running Patch C: WATER FALL mode (first two) and SPEC
 ## What is in this repo
 
 - `tools/patch_c.py`: the patcher (Python 3, no extra packages).
+- `patches/TFT_AH067M_V02-00_C.ips`: the same change as a small IPS patch (256 KB). It contains only the changed bytes, not the whole firmware.
+- `tools/ips.py`: applies the IPS patch with no extra packages, and refuses any input that is not the stock file.
 - `tools/img10.py`: image codec used by the patcher; keep it next to `patch_c.py`.
 - `docs/firmware-notes.md`: firmware structure, addresses, how the patch works.
 - `docs/test-results.md`: what was tested and what was seen.
 - `docs/test-checklist.pdf`: printable tick-off checklist for your own testing.
 
-**No firmware is included.** Yaesu's firmware is theirs. The patcher accepts only the exact stock file (SHA-256 `7df2119cf0d9b9074b1a0720bc20bf6f0189696884b2a8cc069fdf5104582fd4`) and refuses anything else, so you build the patched file from Yaesu's own download.
+**No complete firmware file is included.** Yaesu's firmware is theirs; the IPS patch holds only the bytes that differ. The patcher accepts only the exact stock file (SHA-256 `7df2119cf0d9b9074b1a0720bc20bf6f0189696884b2a8cc069fdf5104582fd4`) and refuses anything else, so you build the patched file from Yaesu's own download.
 
 ## How to build the patched file
+
+**Quickest way (IPS patch).** Download the stock `TFT_AH067M_V02-00.bin` from Yaesu, then run:
+
+```
+python3 -I tools/ips.py apply TFT_AH067M_V02-00.bin patches/TFT_AH067M_V02-00_C.ips TFT_AH067M_V02-00_C.bin
+```
+
+The script checks the stock file's SHA-256 first and the result's SHA-256 afterwards, and writes nothing if either is wrong. A standard IPS tool such as Floating IPS also works, but it does not check the hashes, so check them yourself. The result is identical to what the patcher below produces.
+
+**Or build it with the patcher:**
 
 1. Download the FT-991A TFT update from Yaesu (the package contains `TFT_AH067M_V02-00.bin` and the TFW tool).
 2. Run:
