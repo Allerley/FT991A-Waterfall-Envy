@@ -5,12 +5,15 @@
   python3 -I ips.py apply STOCK.bin PATCH.ips   OUT.bin
 
 'apply' refuses to run on anything but the stock Yaesu TFT_AH067M_V02-00.bin
-and checks the result against the tested Patch C hash.
+and checks the result against the tested hash of Waterfall Envy Lite or Waterfall Envy Full.
 """
 import hashlib, sys
 
 STOCK_SHA = "7df2119ce0d9b9074b1a0720bc20bf6f0189696884b2a8cc069fdf5104582fd4"
-PATCHED_SHA = "0f8ef5e32f7c7f25b4d2713621278d74e40151bd6477e7f87feec32a9ea398d6"
+PATCHED_SHAS = {
+    "Lite": "0f8ef5e32f7c7f25b4d2713621278d74e40151bd6477e7f87feec32a9ea398d6",
+    "Full": "0b0c101f5e100340c21b9ecc0b7c5e39292d12d580d8ea0d79f9afa9e35eff01",
+}
 
 
 def sha(b): return hashlib.sha256(b).hexdigest()
@@ -61,10 +64,11 @@ def main():
     if sha(A) != STOCK_SHA:
         sys.exit("Input is not the stock TFT_AH067M_V02-00.bin (SHA-256 mismatch). Refusing.")
     R = apply(A, B)
-    if sha(R) != PATCHED_SHA:
-        sys.exit("Result does not match the tested Patch C hash. Not writing.")
+    which = [k for k, v in PATCHED_SHAS.items() if v == sha(R)]
+    if not which:
+        sys.exit("Result does not match a tested hash (Lite or Full). Not writing.")
     open(z, "wb").write(R)
-    print("wrote", z, "sha256", PATCHED_SHA)
+    print("wrote", z, "(Waterfall Envy %s) sha256" % which[0], sha(R))
 
 
 if __name__ == "__main__":

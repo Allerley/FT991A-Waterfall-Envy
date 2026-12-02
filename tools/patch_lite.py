@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-FT-991A TFT firmware (TFT_AH067M_V02-00.bin) - Stage C: compact meter + taller scope.
+FT-991A TFT firmware (TFT_AH067M_V02-00.bin) - Waterfall Envy Lite: compact meter + taller scope.
 
 Tested on one FT-991A (TFT V02-00, Main V02-07); see the README for results and risks.
 
@@ -12,7 +12,7 @@ What it does (scope main screen):
     rows + divider + 50 waterfall rows; SPECTRUM mode = 71 rows
   * soft keys, frequency display, info row are untouched
 
-Usage:  python3 -I patch_c.py INPUT.bin OUTPUT.bin
+Usage:  python3 -I patch_lite.py INPUT.bin OUTPUT.bin
 """
 import hashlib, os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))

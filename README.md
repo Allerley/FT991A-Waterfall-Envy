@@ -1,86 +1,123 @@
 # Waterfall Envy: bigger SDR waterfall for the Yaesu FT-991A
 
-A community patch for the FT-991A's **TFT display firmware** (`TFT_AH067M_V02-00.bin`). It compacts the main-screen meter and gives the freed rows to the scope, so the waterfall shows more history. The FT-991A is now a Yaesu legacy model, so this is an attempt to improve it ourselves.
+Community patches for the FT-991A's **TFT display firmware** (`TFT_AH067M_V02-00.bin`). They compact the main screen and give the freed rows to the scope, so the waterfall shows much more history. The FT-991A is now a Yaesu legacy model, so this is an attempt to improve it ourselves.
 
-| | Stock | Waterfall Envy (Patch C) |
-|---|---|---|
-| Meter height | 38 rows | 30 rows |
-| Scope frame | 61 rows | 73 rows |
-| Spectrum (WATER FALL mode) | 29 rows | 20 rows |
-| Waterfall history | 29 rows | **50 rows** |
-| Spectrum-only mode | 59 rows | **71 rows** |
+There are **two versions**. Pick one.
 
-Soft keys, frequency digits, mode, clock, status icons and all menus are unchanged. Spectrum rows in WATER FALL mode are reduced to 20, so the trace is a little coarser.
+| | Stock | **Waterfall Envy Lite** | **Waterfall Envy (Full)** |
+|---|---|---|---|
+| Waterfall history | 29 rows | **50 rows** | **66 rows** |
+| Spectrum (WATER FALL mode) | 29 rows | 20 rows | 20 rows |
+| Spectrum-only mode | 59 rows | 71 rows | **87 rows** |
+| Scope frame | 61 rows | 73 rows | 89 rows |
+| Meter | 38 rows | 30 rows | 30 rows |
+| Frequency digits | stock | stock | **smaller** (last two smaller still) |
+| Top band (mode, labels, digits) | stock | stock | **tighter**, labels beside the digits |
+| Soft keys, menus, meters, clock | stock | stock | stock |
+| Tested on a real radio | n/a | yes | yes |
+
+## Which one should I flash?
+
+**Lite** if you want the smallest change. Only the meter is compacted and the scope gets taller. Frequency digits, labels, mode box and everything else look exactly as Yaesu drew them. The waterfall is 50 rows, which is 70% more history than stock.
+
+**Full** if you want the most waterfall. It also shrinks the frequency digits, puts the MULTI-knob label (MCH, DNR, SQL and so on) and the AMP/IPO label beside the digits instead of under them, and pulls the top band up. That buys 16 more waterfall rows, so you get 66 rows, more than double stock. The trade-off is that the main frequency is smaller (still easy to read in the photos below) and the top of the screen looks different from what you are used to.
+
+Both can be undone by re-flashing Yaesu's original file, so trying Lite first and moving to Full later costs you only a flash.
+
+### Lite on the radio
 
 ![Waterfall mode mock-up](docs/images/stageC_waterfall.png)
-
-Photos from a real FT-991A running Patch C: WATER FALL mode (first two) and SPECTRUM mode with split active (last).
-
 ![Waterfall mode on the radio](docs/images/photo_waterfall.jpg)
 ![Waterfall mode, strong AM signal](docs/images/photo_waterfall_131.jpg)
-![Spectrum mode on the radio](docs/images/photo_spectrum_split.jpg)
+![Spectrum mode with split active](docs/images/photo_spectrum_split.jpg)
+
+### Full on the radio
+
+HF band waterfall, AM signal, split, memory channel with a name, SPECTRUM mode, settings menu:
+
+![Full: HF waterfall](docs/images/full_hf_waterfall.jpg)
+![Full: AM signal](docs/images/full_am_waterfall.jpg)
+![Full: split](docs/images/full_split.jpg)
+![Full: memory channel](docs/images/full_memory.jpg)
+![Full: spectrum-only mode](docs/images/full_spectrum_only.jpg)
+![Full: settings menu](docs/images/full_menu.jpg)
 
 ## Read this first
 
-- **Use at your own risk.** This modifies firmware for a radio that cost real money. It has been tested on **one** radio only: TFT V02-00, Main V02-07, DSP V01-12, C4FM V04-15.
-- The patch only changes the **display board's** firmware. The transmitter and receiver run on separate CPUs (Main and DSP) that this patch does not touch. A bad TFT image should at worst give a blank or garbled screen, and re-flashing the stock file in TFT update mode recovers it (tested). I could not confirm the display board's bootloader behaviour beyond that.
-- Nothing here has been verified on an emulator. All analysis was static (reading the firmware's code and image data).
+- **Use at your own risk.** This modifies firmware for a radio that cost real money. Both versions have been tested on **one** radio only: TFT V02-00, Main V02-07, DSP V01-12, C4FM V04-15.
+- The patches only change the **display board's** firmware. The transmitter and receiver run on separate CPUs (Main and DSP) that these patches do not touch. A bad TFT image should at worst give a blank or garbled screen, and re-flashing the stock file in TFT update mode recovers it (tested). I could not confirm the display board's bootloader behaviour beyond that.
+- Nothing here has been verified on an emulator. The analysis was static (reading the firmware's code and image data), followed by testing on the radio.
 - Keep the stock `TFT_AH067M_V02-00.bin` as your fallback.
 
-## What is in this repo
+## How to make and flash the file
 
-- `tools/patch_c.py`: the patcher (Python 3, no extra packages).
-- `patches/TFT_AH067M_V02-00_C.ips`: the same change as a small IPS patch (256 KB). It contains only the changed bytes, not the whole firmware.
-- `tools/ips.py`: applies the IPS patch with no extra packages, and refuses any input that is not the stock file.
-- `tools/img10.py`: image codec used by the patcher; keep it next to `patch_c.py`.
-- `docs/firmware-notes.md`: firmware structure, addresses, how the patch works.
-- `docs/test-results.md`: what was tested and what was seen.
-- `docs/test-checklist.pdf`: printable tick-off checklist for your own testing.
+**Easiest:** download `Waterfall-Envy-Patcher.html`, double-click it, pick Lite or Full, pick Yaesu's original file and click the button. It runs in your browser, uploads nothing and checks both the input and the result. Step-by-step guide including the flashing: [docs/QUICKSTART.md](docs/QUICKSTART.md).
 
-**No complete firmware file is included.** Yaesu's firmware is theirs; the IPS patch holds only the bytes that differ. The patcher accepts only the exact stock file (SHA-256 `7df2119ce0d9b9074b1a0720bc20bf6f0189696884b2a8cc069fdf5104582fd4`) and refuses anything else, so you build the patched file from Yaesu's own download.
-
-## How to build the patched file
-
-**Easiest:** download `Waterfall-Envy-Patcher.html`, double-click it, pick Yaesu's original file and click the button. Step-by-step guide with the flashing steps: [docs/QUICKSTART.md](docs/QUICKSTART.md).
-
-**Quickest way (IPS patch).** Download the stock `TFT_AH067M_V02-00.bin` from Yaesu, then run:
+**Command line (IPS patch).** Download the stock `TFT_AH067M_V02-00.bin` from Yaesu, then:
 
 ```
-python3 -I tools/ips.py apply TFT_AH067M_V02-00.bin patches/TFT_AH067M_V02-00_C.ips TFT_AH067M_V02-00_C.bin
+python3 -I tools/ips.py apply TFT_AH067M_V02-00.bin patches/TFT_AH067M_V02-00_Lite.ips TFT_AH067M_V02-00_Lite.bin
+python3 -I tools/ips.py apply TFT_AH067M_V02-00.bin patches/TFT_AH067M_V02-00_Full.ips TFT_AH067M_V02-00_Full.bin
 ```
 
-The script checks the stock file's SHA-256 first and the result's SHA-256 afterwards, and writes nothing if either is wrong. A standard IPS tool such as Floating IPS also works, but it does not check the hashes, so check them yourself. The result is identical to what the patcher below produces.
+The script checks the stock file's SHA-256 first and the result's afterwards, and writes nothing if either is wrong. A standard IPS tool such as Floating IPS also works, but it does not check the hashes, so check them yourself.
 
-**Or build it with the patcher:**
+**Or build with the patcher scripts** (same result as the IPS files):
 
-1. Download the FT-991A TFT update from Yaesu (the package contains `TFT_AH067M_V02-00.bin` and the TFW tool).
-2. Run:
-   ```
-   python3 -I tools/patch_c.py TFT_AH067M_V02-00.bin TFT_AH067M_V02-00_C.bin
-   ```
-   The output file is the same size as the input (2,752,528 bytes). Expected SHA-256 of the default build:
-   `0f8ef5e32f7c7f25b4d2713621278d74e40151bd6477e7f87feec32a9ea398d6`
+```
+python3 -I tools/patch_lite.py TFT_AH067M_V02-00.bin TFT_AH067M_V02-00_Lite.bin
+python3 -I tools/patch_full.py TFT_AH067M_V02-00.bin TFT_AH067M_V02-00_Full.bin
+```
 
-## How to flash
+Output files are 2,752,528 bytes, the same size as the input. Expected SHA-256:
 
-The Yaesu flashing tool (TFW) is Windows-only and needs .NET 3.5 and the USB virtual COM driver.
+| Version | SHA-256 |
+|---|---|
+| Stock (input) | `7df2119ce0d9b9074b1a0720bc20bf6f0189696884b2a8cc069fdf5104582fd4` |
+| Lite | `0f8ef5e32f7c7f25b4d2713621278d74e40151bd6477e7f87feec32a9ea398d6` |
+| Full | `0b0c101f5e100340c21b9ecc0b7c5e39292d12d580d8ea0d79f9afa9e35eff01` |
+
+### Flashing
+
+Yaesu's flashing tool (TFW) is Windows-only and needs .NET 3.5 and the USB virtual COM driver.
 
 1. Follow the FT-991A manual's TFT update procedure: with the radio off, hold **F(M-LIST) + BAND + MODE** while pressing **POWER**, connect USB, and run TFW.
 2. **Do a dry run first**: re-flash the stock file and make sure TFW connects, completes ("TFT firmware update complete") and the radio boots.
-3. Flash the patched file. The update takes about 5.5 minutes. Do not let the PC sleep or the radio lose power.
+3. In TFW use the browse button, pick the patched file and flash it. It takes about 5.5 minutes. Do not let the PC sleep or the radio lose power.
 4. Power-cycle and work through `docs/test-checklist.pdf`.
 
 Flash only the TFT file. Do not flash Main or DSP.
 
-## Results so far
+## Things that look odd but are stock behaviour
 
-See `docs/test-results.md`. In short: flashing, the main screen in both scope modes, all meters (receive and transmit), the soft keys (including SWEEP long press), and the MODE, BAND, function, settings, memory and clock screens all worked. Cosmetic open item: on the function menu, settings menu and memory list the thin frame edge under the meter strip may be taller than stock.
+- The **CLAR** label and **0 Hz** are always drawn in VFO mode. The small green RX/TX icon under CLAR shows whether the clarifier is on. In **Lite**, the CLAR label overlaps the VFO-B block when split is on (as on stock). In Full the CLAR readout is hidden in split.
+- The label beside the frequency (**MCH**, **GRP**, **DNR**, **SQL** ...) shows what the MULTI knob currently controls. It is not an on/off indicator, so it stays on MCH until you pick another function in the F menu.
+- In memory mode the second row repeats the memory frequency instead of showing 0 Hz.
+
+## Known cosmetic items
+
+- On the function menu, settings menu and memory list, a thin strip of scale ticks shows between the meter and the buttons. It is probably the edge of the taller scope box. Harmless.
+- Spectrum rows in WATER FALL mode are reduced from 29 to 20, so the spectrum trace is a little coarser.
+
+## What is in this repo
+
+- `Waterfall-Envy-Patcher.html`: the one-page browser patcher (Lite and Full).
+- `patches/*.ips`: the changes as small IPS patches (about 256 KB and 274 KB). They hold only the changed bytes, not the firmware.
+- `tools/patch_lite.py`, `tools/patch_full.py`: the patchers (Python 3, no extra packages; keep `img10.py` beside them).
+- `tools/ips.py`: applies an IPS patch and refuses any input that is not the stock file.
+- `tools/make_patcher_html.py`: rebuilds the browser patcher from the IPS files.
+- `docs/QUICKSTART.md`: the simple make-and-flash guide.
+- `docs/firmware-notes.md`: firmware structure, addresses, how the patches work.
+- `docs/test-results.md`: what was tested and what was seen.
+- `docs/test-checklist.pdf`: printable tick-off checklist for your own testing.
+
+**No complete firmware file is included.** Yaesu's firmware is theirs; the IPS patches hold only the bytes that differ. The tools accept only the exact stock file and refuse anything else, so you build the patched file from Yaesu's own download.
 
 ## Help wanted
 
-- Test reports from other radios and firmware versions (please include TFT, Main and DSP versions).
+- Test reports from other radios and firmware versions (please include TFT, Main and DSP versions and which version you flashed).
 - Photos of any screen that looks wrong, with the screen mode.
-- Frequency-digit shrinking and a menu-strip fix are not done yet.
+- Ideas for quick-access buttons in the blank F-menu slots.
 
 ## Licence
 

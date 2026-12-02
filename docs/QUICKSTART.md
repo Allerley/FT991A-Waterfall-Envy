@@ -7,9 +7,9 @@ This only changes the radio's **display** firmware. **Keep Yaesu's original file
 
 1. Download Yaesu's FT-991A TFT update from the Yaesu website and unzip it. Inside is a file called `TFT_AH067M_V02-00.bin`.
 2. Download **`Waterfall-Envy-Patcher.html`** from this repository and double-click it. It opens in your web browser. Nothing is uploaded and nothing is installed.
-3. Pick the version you want (Lite or the full Waterfall Envy).
+3. Pick the version you want: **Lite** (smallest change, waterfall 50 rows) or **Full** (smaller digits and tighter top band, waterfall 66 rows).
 4. Click **Choose file** and pick Yaesu's `TFT_AH067M_V02-00.bin`.
-5. Click **Make patched file**. The page checks that your file is Yaesu's original and that the result is correct, then downloads a new file, for example `TFT_AH067M_V02-00_Lite.bin`.
+5. Click **Make patched file**. The page checks that your file is Yaesu's original and that the result is correct, then downloads a new file, for example `TFT_AH067M_V02-00_Lite.bin` or `TFT_AH067M_V02-00_Full.bin`.
 
 If the page says it is not Yaesu's original file, you have the wrong file or a modified one. Download Yaesu's update again.
 
@@ -24,7 +24,7 @@ Flash only the TFT file. Never flash Main or DSP with these files.
 
 ## If something looks wrong
 
-Repeat Part 2 with Yaesu's **original** file (or the Lite file). That puts the display back as it was.
+Repeat Part 2 with Yaesu's **original** file (or the Lite file, if you want to go back to the smaller change). That puts the display back as it was.
 
 ## Don't have a Windows browser handy?
 
