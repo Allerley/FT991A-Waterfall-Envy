@@ -57,7 +57,7 @@ HF band waterfall, AM signal, split, memory channel with a name, SPECTRUM mode, 
 
 ## How to make and flash the file
 
-**Easiest:** use the [web flasher / patch maker](https://m0oai.github.io/FT991A-Waterfall-Envy/), pick Lite or Full, pick Yaesu's original file and click the button. It runs in your browser, uploads nothing and checks both the input and the result. (Offline, you can also download `Waterfall-Envy-Patcher.html` and double-click it.) Step-by-step guide including the flashing: [docs/QUICKSTART.md](docs/QUICKSTART.md).
+**Easiest:** use the [web flasher / patch maker](https://m0oai.github.io/FT991A-Waterfall-Envy/), pick Lite or Full, pick Yaesu's original file and click the button. It runs in your browser, never uploads your file and checks both the input and the result (it only counts visits and Lite/Full picks, see Privacy below). (Offline, you can also download `Waterfall-Envy-Patcher.html` and double-click it.) Step-by-step guide including the flashing: [docs/QUICKSTART.md](docs/QUICKSTART.md).
 
 **Command line (IPS patch).** Download the stock `TFT_AH067M_V02-00.bin` from Yaesu, then:
 
@@ -124,6 +124,10 @@ Flash only the TFT file. Do not flash Main or DSP.
 - Test reports from other radios and firmware versions (please include TFT, Main and DSP versions and which version you flashed).
 - Photos of any screen that looks wrong, with the screen mode.
 - Ideas for quick-access buttons in the blank F-menu slots.
+
+## Privacy
+
+The web patcher runs in your browser and your firmware file is never uploaded. The page does use [GoatCounter](https://www.goatcounter.com/), a cookie-free analytics service that records no personal data, to count visits and how many Lite and Full files are made. Nothing else is sent. If you prefer no counting, use the offline route: download `Waterfall-Envy-Patcher.html` and open it with no internet connection, or use `tools/ips.py` from the command line.
 
 ## Licence
 

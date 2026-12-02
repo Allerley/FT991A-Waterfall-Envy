@@ -17,9 +17,12 @@ h1{font-size:22px} .step{border:1px solid #ccc;border-radius:8px;padding:12px 14
 button{font-size:17px;padding:10px 18px;border-radius:6px;border:0;background:#1a6fd1;color:#fff;cursor:pointer}
 button:disabled{background:#999;cursor:default} #msg{margin-top:12px;padding:10px;border-radius:6px;display:none;white-space:pre-wrap}
 .ok{background:#e3f6e3;border:1px solid #5a5} .bad{background:#fde4e4;border:1px solid #c55} small{color:#555}
-</style></head><body>
+</style>
+<script data-goatcounter="https://ft991a-waterfall.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</head><body>
 <h1>Waterfall Envy patcher</h1>
-<p>Makes the patched FT-991A display firmware from Yaesu's own file. It runs entirely in your browser: nothing is uploaded and nothing needs installing.</p>
+<p>Makes the patched FT-991A display firmware from Yaesu's own file. It runs entirely in your browser: your firmware file is never uploaded and nothing needs installing.</p>
+<p><small>Privacy: this page uses GoatCounter (no cookies, no personal data) to count visits and how many Lite and Full files are made. Nothing else is sent, and never your file.</small></p>
 <div class="step"><b>1. Pick a version</b><div id="versions"></div></div>
 <div class="step"><b>2. Choose Yaesu's original file</b>
 <input type="file" id="file" accept=".bin"><br><small>It is called <code>TFT_AH067M_V02-00.bin</code> and is inside Yaesu's FT-991A TFT update download.</small></div>
@@ -56,6 +59,7 @@ const buf=new Uint8Array(await file.files[0].arrayBuffer());
 if(sha256(buf)!==STOCK){show("This is not Yaesu's original TFT_AH067M_V02-00.bin, so nothing was made.\nPlease use the file from Yaesu's FT-991A TFT update download.",false);return}
 const out=applyIps(buf,b64(v.ips));
 if(sha256(out)!==v.sha){show("The result did not check out, so nothing was saved. Please report this.",false);return}
+try{window.goatcounter&&window.goatcounter.count({path:"patch-"+v.file.split("_").pop().replace(".bin","").toLowerCase(),title:"Patch made: "+v.name,event:true})}catch(e){}
 const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([out]));a.download=v.file;document.body.appendChild(a);a.click();a.remove();
 show("Done. Your file "+v.file+" has been downloaded and checked.\nNext: flash it with Yaesu's TFW tool as in the guide.",true)
 }catch(e){show("Something went wrong: "+e.message,false)}};
