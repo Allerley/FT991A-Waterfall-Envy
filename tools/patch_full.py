@@ -18,7 +18,10 @@ Differences from Waterfall Envy Lite (scope main screen):
     SPECTRUM mode = 87 rows); the waterfall buffer moves into the freed flash area
   * soft keys are untouched
 
-Usage:  python3 -I patch_full.py INPUT.bin OUTPUT.bin
+Usage:  python3 -I patch_full.py INPUT.bin OUTPUT.bin [SPECTRUM_ROWS]
+
+SPECTRUM_ROWS defaults to 20 (Waterfall Envy Full: waterfall 66). Giving 29 (the stock height)
+builds the "Classic Spectrum" variant with a 57-row waterfall; everything else is identical.
 """
 import hashlib, os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -51,7 +54,10 @@ def main():
     if len(sys.argv) < 3:
         sys.exit(__doc__)
     src, dst = sys.argv[1], sys.argv[2]
-    S, H = 20, 73 + DY            # spectrum rows, frame rows
+    S = int(sys.argv[3]) if len(sys.argv) > 3 else 20      # spectrum rows
+    if not 10 <= S <= 29:
+        sys.exit("SPECTRUM_ROWS must be between 10 and 29")
+    H = 73 + DY                   # frame rows
     W = H - 3 - S                 # waterfall rows
     N = H - 2                     # spectrum-only rows / marker-line rows
     BOXY = 87 - DY                # background box top

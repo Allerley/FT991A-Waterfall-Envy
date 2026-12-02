@@ -8,19 +8,19 @@
 
 Community patches for the FT-991A's **TFT display firmware** (`TFT_AH067M_V02-00.bin`). They compact the main screen and give the freed rows to the scope, so the waterfall shows much more history. The FT-991A is now a Yaesu legacy model, so this is an attempt to improve it ourselves.
 
-There are **two versions**. Pick one.
+There are **three versions**. Pick one.
 
-| | Stock | **Waterfall Envy Lite** | **Waterfall Envy (Full)** |
-|---|---|---|---|
-| Waterfall history | 29 rows | **50 rows** | **66 rows** |
-| Spectrum (WATER FALL mode) | 29 rows | 20 rows | 20 rows |
-| Spectrum-only mode | 59 rows | 71 rows | **87 rows** |
-| Scope frame | 61 rows | 73 rows | 89 rows |
-| Meter | 38 rows | 30 rows | 30 rows |
-| Frequency digits | stock | stock | **smaller** (last two smaller still) |
-| Top band (mode, labels, digits) | stock | stock | **tighter**, labels beside the digits |
-| Soft keys, menus, meters, clock | stock | stock | stock |
-| Tested on a real radio | n/a | yes | yes |
+| | Stock | **Lite** | **Full** | **Classic Spectrum** |
+|---|---|---|---|---|
+| Waterfall history | 29 rows | **50 rows** | **66 rows** | **57 rows** |
+| Spectrum (WATER FALL mode) | 29 rows | 20 rows | 20 rows | 29 rows (as stock) |
+| Spectrum-only mode | 59 rows | 71 rows | **87 rows** | **87 rows** |
+| Scope frame | 61 rows | 73 rows | 89 rows | 89 rows |
+| Meter | 38 rows | 30 rows | 30 rows | 30 rows |
+| Frequency digits | stock | stock | **smaller** (last two smaller still) | same as Full |
+| Top band (mode, labels, digits) | stock | stock | **tighter**, labels beside the digits | same as Full |
+| Soft keys, menus, meters, clock | stock | stock | stock | stock |
+| Tested on a real radio | n/a | yes | yes | **not yet** |
 
 ## Which one should I flash?
 
@@ -28,7 +28,9 @@ There are **two versions**. Pick one.
 
 **Full** if you want the most waterfall. It also shrinks the frequency digits, puts the MULTI-knob label (MCH, DNR, SQL and so on) and the AMP/IPO label beside the digits instead of under them, and pulls the top band up. That buys 16 more waterfall rows, so you get 66 rows, more than double stock. The trade-off is that the main frequency is smaller (still easy to read in the photos below) and the top of the screen looks different from what you are used to.
 
-Both can be undone by re-flashing Yaesu's original file, so trying Lite first and moving to Full later costs you only a flash.
+**Classic Spectrum** is Full with the spectrum kept at its stock height (29 rows) for people who like the spectrum as Yaesu drew it. The extra room all goes to the waterfall, which is 57 rows, almost double stock. Everything else is identical to Full. It is new and has not been tested on a radio yet, so treat it as a trial until a result is posted in [docs/test-results.md](docs/test-results.md).
+
+All of them can be undone by re-flashing Yaesu's original file, so trying one and moving to another costs you only a flash.
 
 ### Lite on the radio
 
@@ -57,13 +59,14 @@ HF band waterfall, AM signal, split, memory channel with a name, SPECTRUM mode, 
 
 ## How to make and flash the file
 
-**Easiest:** use the [web flasher / patch maker](https://m0oai.github.io/FT991A-Waterfall-Envy/), pick Lite or Full, pick Yaesu's original file and click the button. It runs in your browser, never uploads your file and checks both the input and the result (it only counts visits and Lite/Full picks, see Privacy below). (Offline, you can also download `Waterfall-Envy-Patcher.html` and double-click it.) Step-by-step guide including the flashing: [docs/QUICKSTART.md](docs/QUICKSTART.md).
+**Easiest:** use the [web flasher / patch maker](https://m0oai.github.io/FT991A-Waterfall-Envy/), pick Lite, Full or Classic Spectrum, pick Yaesu's original file and click the button. It runs in your browser, never uploads your file and checks both the input and the result (it only counts visits and which version is picked, see Privacy below). (Offline, you can also download `Waterfall-Envy-Patcher.html` and double-click it.) Step-by-step guide including the flashing: [docs/QUICKSTART.md](docs/QUICKSTART.md).
 
 **Command line (IPS patch).** Download the stock `TFT_AH067M_V02-00.bin` from Yaesu, then:
 
 ```
 python3 -I tools/ips.py apply TFT_AH067M_V02-00.bin patches/TFT_AH067M_V02-00_Lite.ips TFT_AH067M_V02-00_Lite.bin
 python3 -I tools/ips.py apply TFT_AH067M_V02-00.bin patches/TFT_AH067M_V02-00_Full.ips TFT_AH067M_V02-00_Full.bin
+python3 -I tools/ips.py apply TFT_AH067M_V02-00.bin patches/TFT_AH067M_V02-00_ClassicSpectrum.ips TFT_AH067M_V02-00_ClassicSpectrum.bin
 ```
 
 The script checks the stock file's SHA-256 first and the result's afterwards, and writes nothing if either is wrong. A standard IPS tool such as Floating IPS also works, but it does not check the hashes, so check them yourself.
@@ -73,6 +76,7 @@ The script checks the stock file's SHA-256 first and the result's afterwards, an
 ```
 python3 -I tools/patch_lite.py TFT_AH067M_V02-00.bin TFT_AH067M_V02-00_Lite.bin
 python3 -I tools/patch_full.py TFT_AH067M_V02-00.bin TFT_AH067M_V02-00_Full.bin
+python3 -I tools/patch_full.py TFT_AH067M_V02-00.bin TFT_AH067M_V02-00_ClassicSpectrum.bin 29
 ```
 
 Output files are 2,752,528 bytes, the same size as the input. Expected SHA-256:
@@ -82,6 +86,7 @@ Output files are 2,752,528 bytes, the same size as the input. Expected SHA-256:
 | Stock (input) | `7df2119ce0d9b9074b1a0720bc20bf6f0189696884b2a8cc069fdf5104582fd4` |
 | Lite | `0f8ef5e32f7c7f25b4d2713621278d74e40151bd6477e7f87feec32a9ea398d6` |
 | Full | `0b0c101f5e100340c21b9ecc0b7c5e39292d12d580d8ea0d79f9afa9e35eff01` |
+| Classic Spectrum | `8be572e91eed87a17448813f630b6171de7fa5d8980527d0851eca5f56fceba4` |
 
 ### Flashing
 
@@ -107,7 +112,7 @@ Flash only the TFT file. Do not flash Main or DSP.
 
 ## What is in this repo
 
-- `Waterfall-Envy-Patcher.html`: the one-page browser patcher (Lite and Full).
+- `Waterfall-Envy-Patcher.html`: the one-page browser patcher (Lite, Full and Classic Spectrum).
 - `patches/*.ips`: the changes as small IPS patches (about 256 KB and 274 KB). They hold only the changed bytes, not the firmware.
 - `tools/patch_lite.py`, `tools/patch_full.py`: the patchers (Python 3, no extra packages; keep `img10.py` beside them).
 - `tools/ips.py`: applies an IPS patch and refuses any input that is not the stock file.
@@ -127,7 +132,7 @@ Flash only the TFT file. Do not flash Main or DSP.
 
 ## Privacy
 
-The web patcher runs in your browser and your firmware file is never uploaded. The page does use [GoatCounter](https://www.goatcounter.com/), a cookie-free analytics service that records no personal data, to count visits and how many Lite and Full files are made. Nothing else is sent. If you prefer no counting, use the offline route: download `Waterfall-Envy-Patcher.html` and open it with no internet connection, or use `tools/ips.py` from the command line.
+The web patcher runs in your browser and your firmware file is never uploaded. The page does use [GoatCounter](https://www.goatcounter.com/), a cookie-free analytics service that records no personal data, to count visits and how many Lite, Full and Classic Spectrum files are made. Nothing else is sent. If you prefer no counting, use the offline route: download `Waterfall-Envy-Patcher.html` and open it with no internet connection, or use `tools/ips.py` from the command line.
 
 ## Licence
 

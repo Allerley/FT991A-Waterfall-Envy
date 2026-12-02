@@ -40,8 +40,8 @@ secs=[
 "Memory list and memory check screens",
 "Clock settings (hold MENU/SETUP, TIME/DATE): numeric entry and confirm"]),
 ]
-st=[Paragraph("FT-991A Waterfall Envy - Test Checklist (Lite and Full)",T),
-Paragraph("TFT firmware TFT_AH067M_V02-00 (Waterfall Envy Lite or Full; write which one below). Tick PASS or FAIL; note details and take a photo of any fault, saying the screen mode (waterfall, spectrum-only, transmitting).",S),Spacer(1,4)]
+st=[Paragraph("FT-991A Waterfall Envy - Test Checklist (Lite, Full and Classic Spectrum)",T),
+Paragraph("TFT firmware TFT_AH067M_V02-00 (Waterfall Envy Lite, Full or Classic Spectrum; write which one below). Tick PASS or FAIL; note details and take a photo of any fault, saying the screen mode (waterfall, spectrum-only, transmitting).",S),Spacer(1,4)]
 n=0
 for title,items in secs:
     rows=[["#","","Check","Notes"]]

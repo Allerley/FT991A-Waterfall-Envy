@@ -22,7 +22,7 @@ button:disabled{background:#999;cursor:default} #msg{margin-top:12px;padding:10p
 </head><body>
 <h1>Waterfall Envy patcher</h1>
 <p>Makes the patched FT-991A display firmware from Yaesu's own file. It runs entirely in your browser: your firmware file is never uploaded and nothing needs installing.</p>
-<p><small>Privacy: this page uses GoatCounter (no cookies, no personal data) to count visits and how many Lite and Full files are made. Nothing else is sent, and never your file.</small></p>
+<p><small>Privacy: this page uses GoatCounter (no cookies, no personal data) to count visits and how many Lite, Full and Classic Spectrum files are made. Nothing else is sent, and never your file.</small></p>
 <div class="step"><b>1. Pick a version</b><div id="versions"></div></div>
 <div class="step"><b>2. Choose Yaesu's original file</b>
 <input type="file" id="file" accept=".bin"><br><small>It is called <code>TFT_AH067M_V02-00.bin</code> and is inside Yaesu's FT-991A TFT update download.</small></div>
@@ -73,7 +73,7 @@ def main():
     for s in specs:
         name, ips, sha, desc = s.split(":", 3)
         patches.append({"name": name, "ips": base64.b64encode(open(ips, "rb").read()).decode(), "sha": sha,
-                        "desc": desc, "file": "TFT_AH067M_V02-00_%s.bin" % name.split()[-1]})
+                        "desc": desc, "file": "TFT_AH067M_V02-00_%s.bin" % name.replace(" ", "")})
     html = PAGE.replace("__STOCK__", STOCK).replace("__PATCHES__", json.dumps(patches))
     open(out, "w").write(html)
     print("wrote", out, len(html), "bytes")

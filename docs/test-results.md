@@ -36,7 +36,11 @@ Radio: TFT V02-00, Main V02-07, DSP V01-12, C4FM V04-15. Flashed with TFW V01-01
 - A faint diagonal texture in the noise of the waterfall was also visible on stock; strong signals stay vertical, so it is not a geometry fault.
 - On the function menu, settings menu and memory list, a thin strip of scale ticks shows between the meter and the buttons. Cosmetic.
 
-## Not tested (either version)
+## Waterfall Envy Classic Spectrum
+
+Not yet tested on a radio. It is Full with the spectrum left at its stock 29 rows (waterfall 57 rows). Built with `python3 -I tools/patch_full.py STOCK.bin OUT.bin 29`. Same checks as Full apply, plus: spectrum grid and trace fill the 29-row area, the divider line and waterfall start in the right place, and the waterfall scrolls cleanly to the bottom of the frame.
+
+## Not tested (any version)
 - Full-power transmit into a dummy load with Full.
 - Other radios, Main/DSP versions or TFT versions.
 - Touch hit-areas near the scope edges were not located; touch on the tested screens worked.

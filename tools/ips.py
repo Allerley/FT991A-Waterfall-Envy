@@ -5,7 +5,7 @@
   python3 -I ips.py apply STOCK.bin PATCH.ips   OUT.bin
 
 'apply' refuses to run on anything but the stock Yaesu TFT_AH067M_V02-00.bin
-and checks the result against the tested hash of Waterfall Envy Lite or Waterfall Envy Full.
+and checks the result against the tested hash of Waterfall Envy Lite, Full or Classic Spectrum.
 """
 import hashlib, sys
 
@@ -13,6 +13,7 @@ STOCK_SHA = "7df2119ce0d9b9074b1a0720bc20bf6f0189696884b2a8cc069fdf5104582fd4"
 PATCHED_SHAS = {
     "Lite": "0f8ef5e32f7c7f25b4d2713621278d74e40151bd6477e7f87feec32a9ea398d6",
     "Full": "0b0c101f5e100340c21b9ecc0b7c5e39292d12d580d8ea0d79f9afa9e35eff01",
+    "Classic Spectrum": "8be572e91eed87a17448813f630b6171de7fa5d8980527d0851eca5f56fceba4",
 }
 
 
@@ -66,7 +67,7 @@ def main():
     R = apply(A, B)
     which = [k for k, v in PATCHED_SHAS.items() if v == sha(R)]
     if not which:
-        sys.exit("Result does not match a tested hash (Lite or Full). Not writing.")
+        sys.exit("Result does not match a tested hash (Lite, Full or Classic Spectrum). Not writing.")
     open(z, "wb").write(R)
     print("wrote", z, "(Waterfall Envy %s) sha256" % which[0], sha(R))
 
