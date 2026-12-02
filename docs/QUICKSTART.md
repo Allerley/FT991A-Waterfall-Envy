@@ -7,7 +7,7 @@ This only changes the radio's **display** firmware. **Keep Yaesu's original file
 
 1. Download Yaesu's FT-991A TFT update from the Yaesu website and unzip it. Inside is a file called `TFT_AH067M_V02-00.bin`.
 2. Open the **[web flasher / patch maker](https://m0oai.github.io/FT991A-Waterfall-Envy/)** in your browser. Your file is never uploaded and nothing is installed. The page only counts visits and which-version picks (no cookies, no personal data). (No internet on the PC? Download `Waterfall-Envy-Patcher.html` from the repository and double-click it instead.)
-3. Pick the version you want: **Lite** (smallest change, waterfall 50 rows), **Full** (smaller digits and tighter top band, waterfall 66 rows), or **Classic Spectrum** (same as Full but the spectrum keeps its stock height, waterfall 57 rows; not yet tested on a radio).
+3. Pick the version you want: **Lite** (smallest change, waterfall 50 rows), **Full** (smaller digits and tighter top band, waterfall 66 rows), or **Classic Spectrum** (same as Full but the spectrum keeps its stock height, waterfall 57 rows).
 4. Click **Choose file** and pick Yaesu's `TFT_AH067M_V02-00.bin`.
 5. Click **Make patched file**. The page checks that your file is Yaesu's original and that the result is correct, then downloads a new file, for example `TFT_AH067M_V02-00_Lite.bin`, `_Full.bin` or `_ClassicSpectrum.bin`.
 

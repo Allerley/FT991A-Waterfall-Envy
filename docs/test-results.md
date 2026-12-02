@@ -38,7 +38,7 @@ Radio: TFT V02-00, Main V02-07, DSP V01-12, C4FM V04-15. Flashed with TFW V01-01
 
 ## Waterfall Envy Classic Spectrum
 
-Not yet tested on a radio. It is Full with the spectrum left at its stock 29 rows (waterfall 57 rows). Built with `python3 -I tools/patch_full.py STOCK.bin OUT.bin 29`. Same checks as Full apply, plus: spectrum grid and trace fill the 29-row area, the divider line and waterfall start in the right place, and the waterfall scrolls cleanly to the bottom of the frame.
+Flashed and checked on one FT-991A (TFT V02-00, Main V02-07): the main screen in memory-tune mode with clarifier on, DNR label, AMP1 label, scope in WATER FALL mode looked correct. The spectrum grid and trace fill the stock-height area, the divider sits in the right place and the waterfall fills the rest of the frame. Other screens (split, VFO, spectrum-only, menus) have not yet been checked with this version. It is Full with the spectrum left at its stock 29 rows (waterfall 57 rows). Built with `python3 -I tools/patch_full.py STOCK.bin OUT.bin 29`. Same checks as Full apply, plus: spectrum grid and trace fill the 29-row area, the divider line and waterfall start in the right place, and the waterfall scrolls cleanly to the bottom of the frame.
 
 ## Not tested (any version)
 - Full-power transmit into a dummy load with Full.

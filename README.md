@@ -20,7 +20,7 @@ There are **three versions**. Pick one.
 | Frequency digits | stock | stock | **smaller** (last two smaller still) | same as Full |
 | Top band (mode, labels, digits) | stock | stock | **tighter**, labels beside the digits | same as Full |
 | Soft keys, menus, meters, clock | stock | stock | stock | stock |
-| Tested on a real radio | n/a | yes | yes | **not yet** |
+| Tested on a real radio | n/a | yes | yes | yes (first report) |
 
 ## Which one should I flash?
 
@@ -28,7 +28,7 @@ There are **three versions**. Pick one.
 
 **Full** if you want the most waterfall. It also shrinks the frequency digits, puts the MULTI-knob label (MCH, DNR, SQL and so on) and the AMP/IPO label beside the digits instead of under them, and pulls the top band up. That buys 16 more waterfall rows, so you get 66 rows, more than double stock. The trade-off is that the main frequency is smaller (still easy to read in the photos below) and the top of the screen looks different from what you are used to.
 
-**Classic Spectrum** is Full with the spectrum kept at its stock height (29 rows) for people who like the spectrum as Yaesu drew it. The extra room all goes to the waterfall, which is 57 rows, almost double stock. Everything else is identical to Full. It is new and has not been tested on a radio yet, so treat it as a trial until a result is posted in [docs/test-results.md](docs/test-results.md).
+**Classic Spectrum** is Full with the spectrum kept at its stock height (29 rows) for people who like the spectrum as Yaesu drew it. The extra room all goes to the waterfall, which is 57 rows, almost double stock. Everything else is identical to Full. It has been flashed and checked on one radio so far; see [docs/test-results.md](docs/test-results.md).
 
 All of them can be undone by re-flashing Yaesu's original file, so trying one and moving to another costs you only a flash.
 
