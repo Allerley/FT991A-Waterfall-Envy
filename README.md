@@ -1,5 +1,11 @@
 # Waterfall Envy: bigger SDR waterfall for the Yaesu FT-991A
 
+## >>> [CLICK HERE: WEB FLASHER / PATCH MAKER](https://m0oai.github.io/FT991A-Waterfall-Envy/) <<<
+
+**Start here.** Open the link above, choose **Lite** or **Full**, pick Yaesu's original `TFT_AH067M_V02-00.bin`, and the page gives you a patched file to save to your computer. Then flash it with Yaesu's TFW tool. Nothing is uploaded and nothing needs installing. Step-by-step: [docs/QUICKSTART.md](docs/QUICKSTART.md).
+
+> Do not click `Waterfall-Envy-Patcher.html` in the file list above. GitHub only shows its source code. Use the link at the top of this page.
+
 Community patches for the FT-991A's **TFT display firmware** (`TFT_AH067M_V02-00.bin`). They compact the main screen and give the freed rows to the scope, so the waterfall shows much more history. The FT-991A is now a Yaesu legacy model, so this is an attempt to improve it ourselves.
 
 There are **two versions**. Pick one.
@@ -51,7 +57,7 @@ HF band waterfall, AM signal, split, memory channel with a name, SPECTRUM mode, 
 
 ## How to make and flash the file
 
-**Easiest:** download `Waterfall-Envy-Patcher.html`, double-click it, pick Lite or Full, pick Yaesu's original file and click the button. It runs in your browser, uploads nothing and checks both the input and the result. Step-by-step guide including the flashing: [docs/QUICKSTART.md](docs/QUICKSTART.md).
+**Easiest:** use the [web flasher / patch maker](https://m0oai.github.io/FT991A-Waterfall-Envy/), pick Lite or Full, pick Yaesu's original file and click the button. It runs in your browser, uploads nothing and checks both the input and the result. (Offline, you can also download `Waterfall-Envy-Patcher.html` and double-click it.) Step-by-step guide including the flashing: [docs/QUICKSTART.md](docs/QUICKSTART.md).
 
 **Command line (IPS patch).** Download the stock `TFT_AH067M_V02-00.bin` from Yaesu, then:
 
