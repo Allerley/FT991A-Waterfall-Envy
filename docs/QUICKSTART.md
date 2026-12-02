@@ -17,7 +17,7 @@ If the page says it is not Yaesu's original file, you have the wrong file or a m
 
 1. First do a **dry run with Yaesu's original file** and make sure the radio updates and boots normally.
 2. Follow the radio manual's TFT update steps. With the radio off, hold **F(M-LIST) + BAND + MODE** while pressing **POWER**, connect USB, and start Yaesu's TFW tool.
-3. Choose the **patched** file you made in Part 1 and flash it. It takes about 5.5 minutes. Don't let the PC sleep or the radio lose power.
+3. In TFW click the **browse** button, pick the **patched** file you made in Part 1 (it can be in your Downloads folder, no renaming or copying needed) and flash it. It takes about 5.5 minutes. Don't let the PC sleep or the radio lose power.
 4. When TFW says the update is complete, the radio restarts with the new layout.
 
 Flash only the TFT file. Never flash Main or DSP with these files.
