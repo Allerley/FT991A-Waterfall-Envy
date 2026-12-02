@@ -1,6 +1,6 @@
 # FT-991A TFT firmware (TFT_AH067M_V02-00.bin): notes
 
-Everything here comes from static analysis of the stock image (SHA-256 `7df2119cf0d9b9074b1a0720bc20bf6f0189696884b2a8cc069fdf5104582fd4`).
+Everything here comes from static analysis of the stock image (SHA-256 `7df2119ce0d9b9074b1a0720bc20bf6f0189696884b2a8cc069fdf5104582fd4`).
 
 ## Firmware facts
 - Plain, unencrypted image for the display-board CPU (SH-2A, big-endian), load address `0x0C000000`, runs from SDRAM. TFW is a serial uploader. No checksum found.

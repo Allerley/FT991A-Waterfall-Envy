@@ -37,9 +37,11 @@ Photos from a real FT-991A running Patch C: WATER FALL mode (first two) and SPEC
 - `docs/test-results.md`: what was tested and what was seen.
 - `docs/test-checklist.pdf`: printable tick-off checklist for your own testing.
 
-**No complete firmware file is included.** Yaesu's firmware is theirs; the IPS patch holds only the bytes that differ. The patcher accepts only the exact stock file (SHA-256 `7df2119cf0d9b9074b1a0720bc20bf6f0189696884b2a8cc069fdf5104582fd4`) and refuses anything else, so you build the patched file from Yaesu's own download.
+**No complete firmware file is included.** Yaesu's firmware is theirs; the IPS patch holds only the bytes that differ. The patcher accepts only the exact stock file (SHA-256 `7df2119ce0d9b9074b1a0720bc20bf6f0189696884b2a8cc069fdf5104582fd4`) and refuses anything else, so you build the patched file from Yaesu's own download.
 
 ## How to build the patched file
+
+**Easiest:** download `Waterfall-Envy-Patcher.html`, double-click it, pick Yaesu's original file and click the button. Step-by-step guide with the flashing steps: [docs/QUICKSTART.md](docs/QUICKSTART.md).
 
 **Quickest way (IPS patch).** Download the stock `TFT_AH067M_V02-00.bin` from Yaesu, then run:
 
