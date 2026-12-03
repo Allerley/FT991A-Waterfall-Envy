@@ -130,6 +130,8 @@ Flash only the TFT file. Do not flash Main or DSP.
 
 **Can I add more soft keys or CAT commands from the radio's F menu?** Not at the moment. CAT commands only come from an external computer, and the F-menu buttons are supplied by the Main firmware.
 
+**Can the settings menu show more rows?** No. The menu shows three rows because Main sends exactly three per page and the display draws a fixed three. Moving the list up would only leave empty space. A fourth row would need a change to the Main firmware, which this project does not touch.
+
 **Can the waterfall be made even taller?** Not much further without giving up more of the main screen. Full already gives the scope 89 rows against 61 on stock.
 
 **Is this supported by Yaesu?** No. It is an independent community project, provided as is. Flashing is at your own risk (see Read this first).

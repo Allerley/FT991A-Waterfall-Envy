@@ -55,3 +55,10 @@ Everything here comes from static analysis of the stock image (SHA-256 `7df2119c
 - The top bar background is a 320x59 vertical gradient, one of seven colour-theme images (indices 11-17, drawn at y=0 by `0x0C009562`). Each row is a single colour, so it can be shortened easily.
 - The left column is a stack of opaque labels with almost no blank rows: VFO and mode (y=0-31), label at y=33 (h10), label at y=45 (h12), then the info row labels at y=62 and y=74 (h10 each). Only about 10 rows of gaps exist in the whole stack, of which the 5-row gap between y=57 and y=62 is the largest. That limits how far the band and info row can be pulled up: roughly 4-5 rows with the labels touching, not 8. Digits, gauge and info-row text on the right of x=41 could move further, but the left column cannot.
 - The info row (y=59-86) is erased by two rectangles (0,59)-(109,86) and (110,59)-(319,86) after the gauge and digits are drawn, so the digits and gauge must end above the new info-row top before it is moved.
+
+
+## Settings menu screen (investigated, not patched)
+
+- Draw routine at `0x0C00B300` (called from `0x0C008BC6` for message id 0x40). Layout: "MENU" label image 230 (124x9) at y=133; three row frames (320x19, images 268-270) at y = 143 + 21*i; row text at x=7, y=145 + 21*i; BACK/SELECT buttons at y=209.
+- The row loop is a fixed `i < 3`. Row text is ASCII supplied by Main: each row is a 56-byte record (name at +2, value at +18) in a 170-byte payload (2 header bytes + 3 x 56), copied from the serial receive buffer `0x0C31D13C` into `0x0C31D812` with length 170 (`0x0C019ECA` and `0x0C01A346`).
+- Conclusion: a fourth row cannot be added in the display firmware. Main sends exactly three rows per page and the message length is fixed, so a fourth row would need a Main firmware change. Moving the list up would only leave empty space.
