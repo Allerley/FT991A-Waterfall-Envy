@@ -108,7 +108,31 @@ Flash only the TFT file. Do not flash Main or DSP.
 ## Known cosmetic items
 
 - On the function menu, settings menu and memory list, a thin strip of scale ticks shows between the meter and the buttons. It is probably the edge of the taller scope box. Harmless.
-- Spectrum rows in WATER FALL mode are reduced from 29 to 20, so the spectrum trace is a little coarser.
+- In **Lite** and **Full**, spectrum rows in WATER FALL mode are reduced from 29 to 20, so the spectrum trace is a little coarser. **Classic Spectrum** keeps the stock 29.
+
+## Frequently asked questions
+
+**Does it work on the original FT-991 (not the A)?** No. The patches are byte-exact edits to the FT-991A display firmware, and the original FT-991 has different firmware and no waterfall mode. The patcher refuses any file that is not the exact FT-991A `TFT_AH067M_V02-00.bin`, so it cannot produce a file for another radio.
+
+**Will it work on my regional model (USA, EU, Japan ...)?** Probably, if the radio is on TFT V02-00, because band plans and region settings live in the Main and DSP firmware, not in the display firmware. It has only been tested on one UK radio. If the patcher accepts your stock file, it is the same file the patches were built from. Reports from other regions are welcome (see Help wanted).
+
+**Which TFT version do I need?** V02-00 (shown on the radio's version screen). Update to Yaesu's V02-00 first if you are on an older one.
+
+**Does it change Main, DSP or C4FM firmware, or my settings?** No. Only the TFT (display) firmware is replaced. Never flash Main or DSP with these files.
+
+**Can I go back to stock?** Yes. Flash Yaesu's original `TFT_AH067M_V02-00.bin` again in TFT update mode. Keep that file safe.
+
+**Can the scope span be made wider than 1 MHz?** No. The span and the scope data come from the radio's Main and DSP side; the display firmware only draws what it is sent. The labels and span steps are fixed there.
+
+**Can it show the radio's internal temperature?** No. The radio has temperature sensors for fan control and power foldback, but Yaesu's CAT manual has no temperature command and the display cannot show a value it is not sent.
+
+**Can I switch spectrum and waterfall faster?** Today, use the radio's SCP DISPLAY MODE menu item (menu 115 on the tested radio; check the number on your own screen). A one-touch toggle on the radio itself is not built yet. Over CAT the same setting is `EX1150;` (spectrum) and `EX1151;` (waterfall); this has not been tested on a real radio yet.
+
+**Can I add more soft keys or CAT commands from the radio's F menu?** Not at the moment. CAT commands only come from an external computer, and the F-menu buttons are supplied by the Main firmware.
+
+**Can the waterfall be made even taller?** Not much further without giving up more of the main screen. Full already gives the scope 89 rows against 61 on stock.
+
+**Is this supported by Yaesu?** No. It is an independent community project, provided as is. Flashing is at your own risk (see Read this first).
 
 ## What is in this repo
 
